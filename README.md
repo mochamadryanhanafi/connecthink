@@ -1,59 +1,104 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Manajemen Sekolah (School Management System)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi manajemen data sekolah berbasis web yang dibangun menggunakan **Laravel** dan **Vue.js (Inertia.js)**. Aplikasi ini dirancang dengan standar arsitektur perangkat lunak modern, menerapkan prinsip **SOLID**, **Clean Architecture**, dan jaminan integritas data **ACID**.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+1.  **Otentikasi Pengguna**: Sistem Login dan Logout yang aman (Laravel Breeze).
+2.  **Manajemen Kelas (CRUD)**: Tambah, edit, dan hapus data kelas.
+3.  **Manajemen Guru (CRUD)**: Kelola data guru, NIP, dan penugasan wali kelas.
+4.  **Manajemen Siswa (CRUD)**: Kelola data siswa, NIS, dan pemetaan kelas.
+5.  **Dashboard Interaktif**:
+    * Kartu ringkasan jumlah siswa per kelas (Real-time).
+    * Tabel visualisasi data dengan pengelompokan (*rowspan*) untuk menghindari duplikasi tampilan nama kelas.
+    * View gabungan (Siswa, Guru, Kelas) dalam satu tabel terpadu.
+6.  **Validasi & Keamanan**: Validasi input yang ketat dan pencegahan duplikasi data (Unique NIP/NIS/Nama Kelas).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi & Arsitektur
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Proyek ini dibangun dengan penekanan pada kualitas kode dan skalabilitas:
 
-## Learning Laravel
+* **Backend**: Laravel 11
+* **Frontend**: Vue.js 3 (Composition API) + Inertia.js
+* **Styling**: Tailwind CSS
+* **Database**: MySQL
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Implementasi Clean Code
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* **Repository Pattern**: Memisahkan logika akses data (Query) dari logika bisnis. Terletak di `App\Repositories`.
+* **Service Layer**: Menangani logika bisnis kompleks dan transaksi database. Terletak di `App\Services`.
+* **ACID Compliance**: Seluruh operasi Create, Update, dan Delete dibungkus dalam `DB::transaction` untuk menjamin atomisitas data (data tersimpan sempurna atau batal sama sekali jika terjadi kesalahan).
+* **Dependency Injection**: Menggunakan Interface (`SchoolRepositoryInterface`) untuk *decoupling* dan memudahkan pengujian (Dependency Inversion Principle).
+* **Form Requests**: Validasi dipisahkan ke dalam file Request khusus untuk menjaga Controller tetap bersih (Single Responsibility Principle).
 
-## Laravel Sponsors
+## Persyaratan Sistem
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Pastikan perangkat Anda telah terinstal:
 
-### Premium Partners
+* PHP >= 8.2
+* Composer
+* Node.js & NPM
+* MySQL Database
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Panduan Instalasi
 
-## Contributing
+Ikuti langkah-langkah berikut untuk menjalankan aplikasi di lingkungan lokal:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1.  **Clone Repositori**
+    ```bash
+    git clone https://github.com/mochamadryanhanafi/connecthink.git
+    cd sistem-sekolah
+    ```
 
-## Code of Conduct
+2.  **Instal Dependensi Backend (Laravel)**
+    ```bash
+    composer install
+    ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3.  **Instal Dependensi Frontend (Vue/Tailwind)**
+    ```bash
+    npm install
+    ```
 
-## Security Vulnerabilities
+4.  **Konfigurasi Environment**
+    Salin file contoh konfigurasi dan buat file `.env` baru.
+    ```bash
+    cp .env.example .env
+    ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5.  **Konfigurasi Database**
+    Buka file `.env` dan sesuaikan pengaturan database Anda:
+    ```env
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=nama_database_sekolah
+    DB_USERNAME=root
+    DB_PASSWORD=
+    ```
 
-## License
+6.  **Generate App Key**
+    ```bash
+    php artisan key:generate
+    ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+7.  **Jalankan Migrasi Database**
+    Perintah ini akan membuat tabel `users`, `kelas`, `gurus`, dan `siswas`.
+    ```bash
+    php artisan migrate
+    ```
+
+8.  **Jalankan Aplikasi**
+    Anda perlu menjalankan dua terminal terpisah:
+
+    * Terminal 1 (Laravel Server):
+        ```bash
+        php artisan serve
+        ```
+    * Terminal 2 (Vite Development Server):
+        ```bash
+        npm run dev
+        ```
+
+9.  **Akses Aplikasi**
+    Buka browser dan kunjungi `http://localhost:8000`.
