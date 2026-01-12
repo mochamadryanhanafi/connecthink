@@ -27,6 +27,9 @@ const showingNavigationDropdown = ref(false);
                                 <NavLink :href="route('dashboard')" :active="route().current('dashboard')">
                                     Dashboard
                                 </NavLink>
+                                <NavLink :href="route('kelas.index')" :active="route().current('kelas.*')">
+                                    Data Kelas
+                                </NavLink>
                                 <NavLink :href="route('siswa.index')" :active="route().current('siswa.*')">
                                     Data Siswa
                                 </NavLink>
