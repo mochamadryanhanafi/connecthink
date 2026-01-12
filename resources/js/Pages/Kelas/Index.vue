@@ -37,8 +37,20 @@ const openEditKelas = (kelas) => {
 };
 
 const submitKelas = () => {
-    const action = isEditing.value ? formKelas.put(route('kelas.update', editingId.value)) : formKelas.post(route('kelas.store'));
-    action.then(() => { if (!formKelas.hasErrors) showKelasModal.value = false; });
+    const options = {
+        onSuccess: () => {
+            showKelasModal.value = false; 
+            formKelas.reset();            
+        },
+        onError: () => {
+        }
+    };
+
+    if (isEditing.value) {
+        formKelas.put(route('kelas.update', editingId.value), options);
+    } else {
+        formKelas.post(route('kelas.store'), options);
+    }
 };
 
 const deleteKelas = (id) => {

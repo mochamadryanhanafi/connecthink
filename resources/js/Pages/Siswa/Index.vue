@@ -52,8 +52,18 @@ const openEditSiswa = (siswa) => {
 };
 
 const submitSiswa = () => {
-    const action = isEditing.value ? formSiswa.put(route('siswa.update', editingId.value)) : formSiswa.post(route('siswa.store'));
-    action.then(() => { if (!formSiswa.hasErrors) showSiswaModal.value = false; });
+    const options = {
+        onSuccess: () => {
+            showSiswaModal.value = false;
+            formSiswa.reset();
+        }
+    };
+
+    if (isEditing.value) {
+        formSiswa.put(route('siswa.update', editingId.value), options);
+    } else {
+        formSiswa.post(route('siswa.store'), options);
+    }
 };
 
 const deleteSiswa = (id) => {

@@ -49,8 +49,18 @@ const openEditGuru = (guru) => {
 };
 
 const submitGuru = () => {
-    const action = isEditing.value ? formGuru.put(route('guru.update', editingId.value)) : formGuru.post(route('guru.store'));
-    action.then(() => { if (!formGuru.hasErrors) showGuruModal.value = false; });
+    const options = {
+        onSuccess: () => {
+            showGuruModal.value = false;
+            formGuru.reset();
+        }
+    };
+
+    if (isEditing.value) {
+        formGuru.put(route('guru.update', editingId.value), options);
+    } else {
+        formGuru.post(route('guru.store'), options);
+    }
 };
 
 const deleteGuru = (id) => {
